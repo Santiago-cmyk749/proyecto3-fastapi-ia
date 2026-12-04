@@ -11,12 +11,34 @@ API desarrollada con FastAPI y Pydantic que recibe una historia de usuario o req
 
 ## Cómo ejecutar el proyecto
 
-1. Activar el entorno virtual:
-   - En Git Bash: `source venv/Scripts/activate`
-   - En PowerShell: `.\venv\Scripts\Activate.ps1`
+1. Crear y activar el entorno virtual:
+   - En Git Bash:
+     ```bash
+     python -m venv venv
+     source venv/Scripts/activate
+     ```
+   - En PowerShell:
+     ```powershell
+     python -m venv venv
+     .\venv\Scripts\Activate.ps1
+     ```
 2. Instalar dependencias:
-   `pip install -r requirements.txt`
-3. Iniciar el servidor:
-   `uvicorn app.main:app --reload`
-4. Abrir en el navegador:
-   `http://127.0.0.1:8000/docs`
+   ```bash
+   pip install -r requirements.txt
+   ```
+   Configurar variables de entorno:
+Crea un archivo .env (excluido del repositorio) con las variables requeridas para el modo IA; si no se configura, el servicio funciona con su respaldo automático.
+
+Iniciar el servidor:
+
+uvicorn app.main:app --reload
+
+Abrir la documentación interactiva en el navegador: http://127.0.0.1:8000/docs
+## Ejemplo de uso (POST /generar-casos-prueba)
+Enviar un cuerpo JSON con el campo "requisito":
+
+```json
+{
+"requisito": "Como usuario registrado, quiero iniciar sesión con mi correo electrónico y contraseña para acceder a mi panel personal. Criterios de aceptación: el correo debe tener un formato válido, la contraseña debe tener al menos 8 caracteres y, tras 3 intentos fallidos consecutivos, la cuenta debe bloquearse temporalmente durante 15 minutos."
+}
+```
